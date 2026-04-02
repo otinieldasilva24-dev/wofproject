@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="pt">
+    
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviço de Orientação Técnica & Desenvolvimento de Projectos | Inscrições Abertas</title>
+    <meta name="description" content="Transformamos ideias de estudantes em projectos reais: orientação técnica, programação, slides e preparação para defesa. Pacotes a partir de 20.000 Kz.">
+    <meta property="og:title" content="Serviço de Orientação Técnica — Projetos & Formação">
+    <meta property="og:description" content="Orientação prática e preparação completa de projectos técnicos. Inscrições abertas.">
+    <meta property="og:image" content="https://wofproject.netlify.app/og-image.png">
+    <meta property="og:url" content="https://wofproject.netlify.app/">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <style>
+    /* MODO ESCURO */
+    .dark button:hover {
+        background-color: #ffffff !important; /* branco */
+        color: #000000 !important; /* texto preto */
+    }
+
+    /* Garante que o ícone também mude para preto */
+    .dark button:hover span {
+        color: #000000 !important;
+    }
+    </style>
+
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .profile-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-content-area {
+            min-height: 120px;
+        }
+
+        /* ===== Ajuste do vídeo explicativo ===== */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            /* usa cover se quiser preencher totalmente */
+        }
+
+                /* Animações suaves para os blocos */
+        @keyframes floatUp {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+        }
+
+
+        @keyframes bounceIcon {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+        }
+
+        /* WhatsApp */
+        .whatsapp-card {
+        animation: floatUp 4s ease-in-out infinite, pulseGlow 3s ease-in-out infinite;
+        }
+
+        /* Inscrição */
+        .inscricao-card {
+        animation: floatUp 4s ease-in-out infinite, pulseGlow 3s ease-in-out infinite;
+        }
+
+        /* Ícones internos */
+        .animate-icon {
+        animation: bounceIcon 2s ease-in-out infinite;
+        }
+
+    </style>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Serviço de Orientação Técnica",
+  "url": "https://wofproject.netlify.app/",
+  "telephone": ["+244933898241","+244951265423"],
+  "sameAs": [],
+  "logo": "https://wofproject.netlify.app/logo.png"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"Como posso participar dos projectos orientados?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Basta entrar em contacto com um dos orientadores ou preencher o formulário de inscrição disponível na plataforma."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Os projectos incluem integração com o ESP32?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Sim, muitos dos projectos utilizam o ESP32 como base principal para automação e conectividade."
+      }
+    }
+  ]
+}
+</script>
+
+</head>
+
+<!-- Botão de Modo Escuro -->
+<button id="modoToggle"
+    class="fixed top-5 right-5 bg-gray-900 text-white p-3 rounded-full shadow-lg hover:scale-110 transition-transform z-50"
+    title="Alternar modo escuro">
+    🌙
+</button>
+
+<script>
+    const btnModo = document.getElementById('modoToggle');
+    const body = document.body;
+
+    // Verifica o modo salvo
+    if (localStorage.getItem('modo') === 'escuro') {
+        body.classList.add('dark');
+        btnModo.textContent = '☀️';
+    }
+
+    // Alterna entre os modos
+    btnModo.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        const escuro = body.classList.contains('dark');
+        btnModo.textContent = escuro ? '☀️' : '🌙';
+        localStorage.setItem('modo', escuro ? 'escuro' : 'claro');
+    });
+</script>
+
+<style>
+    /* ===== Modo Escuro ===== */
+    body.dark {
+        background-color: #121212;
+        color: #f1f1f1;
+    }
+
+    body.dark header.gradient-bg {
+        background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 100%);
+    }
+
+    body.dark section {
+        background-color: #1f1f1f !important;
+    }
+
+    body.dark h1,
+    body.dark h2,
+    body.dark h3,
+    body.dark h4,
+    body.dark h5,
+    body.dark p,
+    body.dark span {
+        color: #f1f1f1 !important;
+    }
+
+    body.dark .bg-white {
+        background-color: #2a2a2a !important;
+    }
+
+    body.dark .bg-gray-50,
+    body.dark .bg-gray-100,
+    body.dark .bg-gray-200 {
+        background-color: #1f1f1f !important;
+    }
+
+    body.dark .text-gray-800,
+    body.dark .text-gray-700,
+    body.dark .text-gray-600 {
+        color: #f1f1f1 !important;
+    }
+
+    body.dark .card-hover {
+        box-shadow: 0 10px 25px rgba(255, 255, 255, 0.05);
+    }
+
+    body.dark .bg-yellow-100,
+    body.dark .bg-green-50,
+    body.dark .bg-purple-50,
+    body.dark .bg-blue-50,
+    body.dark .bg-orange-50 {
+        background-color: #2d2d2d !important;
+    }
+
+    body.dark .border-yellow-500,
+    body.dark .border-blue-500 {
+        border-color: #7c3aed !important;
+    }
+
+    /* ===== Cores suaves e integradas ao fundo escuro ===== */
+
+    /* Textos coloridos mais discretos */
+    body.dark .text-blue-600,
+    body.dark .text-blue-700,
+    body.dark .text-blue-800 {
+        color: #93c5fd !important;
+        /* Azul pastel */
+    }
+
+    body.dark .text-purple-600,
+    body.dark .text-purple-700,
+    body.dark .text-purple-800 {
+        color: #c4b5fd !important;
+        /* Roxo suave */
+    }
+
+    body.dark .text-green-600,
+    body.dark .text-green-700,
+    body.dark .text-green-800 {
+        color: #a7f3d0 !important;
+        /* Verde menta */
+    }
+
+    body.dark .text-orange-600,
+    body.dark .text-orange-700,
+    body.dark .text-orange-800 {
+        color: #fcd8b0 !important;
+        /* Laranja claro e quente */
+    }
+
+    body.dark .text-yellow-600,
+    body.dark .text-yellow-700,
+    body.dark .text-yellow-800 {
+        color: #fef9c3 !important;
+        /* Amarelo apagado e elegante */
+    }
+
+    /* Fundos neutros e suaves */
+    body.dark .bg-blue-50 {
+        background-color: #182a3f !important;
+    }
+
+    body.dark .bg-green-50 {
+        background-color: #163024 !important;
+    }
+
+    body.dark .bg-purple-50 {
+        background-color: #231a32 !important;
+    }
+
+    body.dark .bg-orange-50 {
+        background-color: #2f2414 !important;
+    }
+
+    body.dark .bg-yellow-100 {
+        background-color: #2b2409 !important;
+    }
+
+    /* Gradiente mais sutil */
+    body.dark .bg-gradient-to-r.from-yellow-100.to-orange-100 {
+        background: linear-gradient(135deg, #2b2409 0%, #2f2414 100%) !important;
+    }
+
+    /* Bordas discretas */
+    body.dark .border-blue-500 {
+        border-color: #3b82f6 !important;
+        /* Azul mais fechado */
+    }
+
+    body.dark .border-purple-500,
+    body.dark .border-yellow-500 {
+        border-color: #7c3aed !important;
+    }
+
+    /* Botões equilibrados */
+    body.dark .bg-purple-600 {
+        background-color: #5b21b6 !important;
+    }
+
+    body.dark .bg-purple-700:hover {
+        background-color: #6d28d9 !important;
+    }
+
+    body.dark .bg-blue-500 {
+        background-color: #1e3a8a !important;
+    }
+
+    body.dark .bg-blue-500:hover {
+        background-color: #1d4ed8 !important;
+    }
+
+    /* Pequeno brilho sutil em cartões */
+    body.dark .shadow-lg,
+    body.dark .shadow-md {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.02) !important;
+    }
+
+    /* Leve brilho no hover (modern touch) */
+    body.dark .card-hover:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 255, 255, 0.05) !important;
+    }
+
+    /* --- Manter vermelho no modo escuro --- */
+    body.dark .text-red-500,
+    body.dark .text-red-600,
+    body.dark .text-red-700,
+    body.dark .text-red-800 {
+        color: #ef4444 !important;
+        /* vermelho original tailwind */
+    }
+
+    /* --- Manter azul no modo escuro (Desconto por Indicação – 15%) --- */
+    body.dark .text-blue-500,
+    body.dark .text-blue-600,
+    body.dark .text-blue-700,
+    body.dark .text-blue-800 {
+        color: #3b82f6 !important;
+        /* Azul original tailwind */
+    }
+
+    /* ===== Unificar header e footer no modo escuro ===== */
+    body.dark header.gradient-bg,
+    body.dark header,
+    body.dark footer {
+        background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 100%) !important;
+        color: inherit !important;
+    }
+
+    /* Mantém transição suave entre seções */
+    body.dark footer * {
+        color: inherit !important;
+    }
+
+    /* Força a unificação total do footer */
+    body.dark footer,
+    body.dark footer * {
+        background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 100%) !important;
+        color: #f1f1f1 !important;
+        border-color: transparent !important;
+    }
+
+    /* Transição suave ao trocar o modo */
+    body.dark footer {
+        transition: background 0.5s ease-in-out;
+        box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.4);
+    }
+    </style>
+
+    <body class="bg-gray-50 font-sans">
+
+    <header class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <div class="floating mb-6">
+                <img src="logo.png" alt="Logotipo do Serviço de Orientação Técnica"
+                    class="h-62 w-62 mx-auto bg-white p-2 rounded-lg shadow-xl" style="max-width: 200px;">
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Serviço de Orientação Técnica</h1>
+            <h2 class="text-2xl md:text-3xl font-light mb-6">& Desenvolvimento de Projectos</h2>
+            <p class="text-xl max-w-3xl mx-auto leading-relaxed">
+                Transformamos as tuas ideias em projectos reais, funcionais e bem apresentados.
+                Da concepção até à defesa do projecto!
+            </p>
+        </div>
+    </header>
+
+    <!-- ===== Secção Problema do Estudante ===== -->
+    <section class="py-20 bg-gradient-to-r from-white-50 to-orange-50 text-gray-800">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-6">Enfrentas Algum Desses Desafios?</h2>
+        <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-12">
+        Sabemos o que é estar sob pressão com prazos apertados, falta de orientação ou dúvidas sobre como transformar uma ideia em algo real.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+        <div class="text-5xl mb-4">⏳</div>
+        <h3 class="font-semibold text-xl mb-2">Falta de Tempo?</h3>
+        <p class="text-gray-600">Projectos acumulados, relatórios por terminar e a defesa a aproximar-se? Respira, podemos simplificar o teu caminho.</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+        <div class="text-5xl mb-4">💻</div>
+        <h3 class="font-semibold text-xl mb-2">Dificuldade na Programação?</h3>
+        <p class="text-gray-600">Códigos que não funcionam, sensores que não respondem, sistemas que travam? A nossa equipa já passou por isso e sabe resolver.</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+        <div class="text-5xl mb-4">😰</div>
+        <h3 class="font-semibold text-xl mb-2">Medo da Defesa?</h3>
+        <p class="text-gray-600">Não sabes como apresentar ou responder às perguntas da banca? Nós ajudamos-te a defender com confiança e clareza.</p>
+      </div>
+
+    </div>
+
+    <div class="mt-12">
+        <p class="text-2xl font-semibold text-gray-800 dark:text-black 
+                    animate-bounce-slow opacity-90 transition-colors duration-500">
+            Descobre como podemos ajudar-te!
+        </p>
+    </div>
+
+            <style>
+                @keyframes bounce-slow {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-8px); }
+                }
+
+                .animate-bounce-slow {
+                animation: bounce-slow 3s ease-in-out infinite;
+                }
+            </style>
+
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">Apresentação</h2>
+            </div>
+            <p class="text-lg text-gray-600 leading-relaxed mb-8 max-w-4xl mx-auto">
+                O nosso serviço foi criado especialmente para ajudar estudantes e grupos académicos
+                a transformar ideias em projectos reais e funcionais. Oferecemos orientação técnica
+                completa, apoio prático e preparação total desde o início até à apresentação final.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="text-4xl mb-4">💡</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Orientação Técnica</h3>
+                    <p class="text-gray-600">Guia especializado em cada etapa</p>
+                </div>
+                <div>
+                    <div class="text-4xl mb-4">🛠️</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Apoio Prático</h3>
+                    <p class="text-gray-600">Suporte hands-on no desenvolvimento</p>
+                </div>
+                <div>
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Preparação Completa</h3>
+                    <p class="text-gray-600">Até à defesa do projecto</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vídeo explicativo -->
+    <section id="video-explicativo" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 text-center max-w-5xl">
+            <div class="flex items-center justify-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800">Saiba quais tipologias de projectos serás capaz de realizar.</h2>
+            </div>
+            <div class="bg-white rounded-xl shadow-2xl p-4 md:p-6">
+                <div class="video-container">
+                    <video id="videoExplicativo" controls preload="metadata" poster="exp2.jpg">
+                        <source src="exp.mp4" type="video/mp4">
+                        O teu navegador não suporta a reprodução de vídeos.
+                    </video>
+                </div>
+                <p class="mt-6 text-lg text-gray-600 font-medium">
+                    Em menos de 3 minutos, descobre como te vamos ajudar a brilhar!
+                </p>
+            </div>
+        </div>
+    </section>
+
+        <!-- Galeria estilizada e adaptável ao modo claro/escuro -->
+        <section id="galeria-estilizada" class="py-16 bg-white dark:bg-gray-900 transition-colors duration-300 flex justify-center items-center">
+        <div class="container mx-auto px-6 max-w-6xl flex justify-center">
+            <div class="gallery-card" tabindex="0" aria-label="Galeria de imagens" role="region">
+            <h2 class="gallery-title text-3xl font-semibold mb-6 text-gray-800 dark:text-gray-100 transition-colors">Nossa Galeria</h2>
+            <div class="gallery-viewport">
+                <img class="gallery-slide" src="foto1.jpg" alt="Imagem 1" loading="lazy">
+                <img class="gallery-slide" src="foto2.jpg" alt="Imagem 2" loading="lazy">
+                <img class="gallery-slide" src="foto3.jpg" alt="Imagem 3" loading="lazy">
+                <img class="gallery-slide" src="foto4.jpg" alt="Imagem 4" loading="lazy">
+                <img class="gallery-slide" src="foto5.jpg" alt="Imagem 5" loading="lazy">
+                <img class="gallery-slide" src="foto6.jpg" alt="Imagem 6" loading="lazy">
+                <img class="gallery-slide" src="foto7.jpg" alt="Imagem 7" loading="lazy">
+                <img class="gallery-slide" src="foto8.jpg" alt="Imagem 8" loading="lazy">
+                <img class="gallery-slide" src="foto9.jpg" alt="Imagem 9" loading="lazy">
+                <img class="gallery-slide" src="foto10.jpg" alt="Imagem 10" loading="lazy">
+            </div>
+
+            <div class="dots" role="tablist" aria-label="Controlo de slides"></div>
+                <button class="control prev" aria-label="Slide anterior">‹</button>
+                <button class="control next" aria-label="Próximo slide">›</button>
+            </div>
+        </div>
+
+        </section>
+
+        <style>
+        :root {
+        --bg-card: #ffffff; /* branco puro no modo claro */
+        --shadow-card: 0 12px 40px rgba(15,23,42,0.12);
+        --dot: rgba(0,0,0,0.2);
+        --dot-active: rgba(0,0,0,0.8);
+        --ctrl-bg: rgba(255,255,255,0.9);
+        --ctrl-color: #111;
+        }
+
+        .dark {
+        --bg-card: linear-gradient(180deg, rgba(25,25,25,0.8), rgba(45,45,45,0.9));
+        --shadow-card: 0 10px 30px rgba(0,0,0,0.6);
+        --dot: rgba(255,255,255,0.3);
+        --dot-active: #fff;
+        --ctrl-bg: rgba(255,255,255,0.12);
+        --ctrl-color: #fff;
+        }
+
+        #galeria-estilizada {
+        font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        transition: background-color .3s, color .3s;
+        text-align: center;
+        background-color: #ffffff; /* garante fundo branco do section no modo claro */
+        }
+
+        .dark #galeria-estilizada {
+        background-color: #0f172a; /* fundo escuro do section no modo dark */
+        }
+
+        .gallery-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        box-shadow: var(--shadow-card);
+        background: var(--bg-card);
+        padding: 20px;
+        transition: background .4s, box-shadow .4s;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        }
+
+        .gallery-title {
+        transition: color .3s;
+        color: #111;
+        }
+
+        .dark .gallery-title {
+        color: #f9fafb;
+        }
+
+        .gallery-viewport {
+        display: flex;
+        width: 100%;
+        height: 480px;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background-color: #fff; /* fundo branco puro atrás das imagens */
+        }
+
+        .dark .gallery-viewport {
+        background-color: #1f2937; /* fundo cinza-escuro no modo escuro */
+        }
+
+        .gallery-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+        opacity: 0;
+        transform: scale(1.02);
+        transition: opacity 1s ease-in-out;
+        }
+
+        .gallery-slide.active {
+        opacity: 1;
+        transform: scale(1.0);
+        z-index: 2;
+        }
+
+        .dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 16px;
+        }
+
+        .dots button {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: none;
+        background: var(--dot);
+        cursor: pointer;
+        transition: transform .2s ease, background .2s ease;
+        }
+
+        .dots button[aria-selected="true"] {
+        transform: scale(1.3);
+        background: var(--dot-active);
+        box-shadow: 0 0 8px rgba(0,0,0,0.3);
+        }
+
+        .control {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 7;
+        background: var(--ctrl-bg);
+        color: var(--ctrl-color);
+        border: none;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+        transition: background .3s, color .3s;
+        }
+
+        .control.prev { left: 14px; }
+        .control.next { right: 14px; }
+        .control:active { transform: translateY(-50%) scale(0.98); }
+
+        @media (max-width: 900px) {
+        .gallery-viewport { height: 320px; }
+        }
+        @media (max-width: 560px) {
+        .gallery-viewport { height: 220px; }
+        .control { display: none; }
+        }
+        </style>
+
+        <script>
+        (function(){
+        const viewport = document.querySelector('#galeria-estilizada .gallery-viewport');
+        if(!viewport) return;
+
+        const slides = Array.from(viewport.querySelectorAll('.gallery-slide'));
+        const dotsContainer = document.querySelector('#galeria-estilizada .dots');
+        const prevBtn = document.querySelector('#galeria-estilizada .control.prev');
+        const nextBtn = document.querySelector('#galeria-estilizada .control.next');
+        let idx = 0;
+        const intervalMs = 5000;
+        let timer = null;
+        let isPaused = false;
+
+        slides.forEach((s, i) => {
+            const btn = document.createElement('button');
+            btn.setAttribute('role','tab');
+            btn.setAttribute('aria-selected','false');
+            btn.addEventListener('click', () => goTo(i));
+            dotsContainer.appendChild(btn);
+        });
+
+        const dots = Array.from(dotsContainer.children);
+
+        function refresh() {
+            slides.forEach((s, i) => s.classList.remove('active'));
+            slides[idx].classList.add('active');
+            dots.forEach((d, i) => d.setAttribute('aria-selected', String(i===idx)));
+        }
+
+        function next() { idx = (idx + 1) % slides.length; refresh(); }
+        function prev() { idx = (idx - 1 + slides.length) % slides.length; refresh(); }
+        function goTo(i) { idx = i % slides.length; refresh(); restartTimer(); }
+
+        function startTimer() {
+            if(timer) clearInterval(timer);
+            timer = setInterval(() => { if(!isPaused) next(); }, intervalMs);
+        }
+        function stopTimer(){ if(timer) clearInterval(timer); timer = null; }
+        function restartTimer(){ stopTimer(); startTimer(); }
+
+        const card = document.querySelector('#galeria-estilizada .gallery-card');
+        card.addEventListener('mouseenter', ()=> isPaused = true);
+        card.addEventListener('mouseleave', ()=> isPaused = false);
+        card.addEventListener('focusin', ()=> isPaused = true);
+        card.addEventListener('focusout', ()=> isPaused = false);
+
+        prevBtn.addEventListener('click', ()=> { prev(); restartTimer(); });
+        nextBtn.addEventListener('click', ()=> { next(); restartTimer(); });
+
+        card.addEventListener('keydown', (e)=>{
+            if(e.key === 'ArrowLeft') { prev(); restartTimer(); }
+            if(e.key === 'ArrowRight') { next(); restartTimer(); }
+            if(e.key === ' ' || e.key === 'Spacebar') { isPaused = !isPaused; }
+        });
+
+        if(slides.length === 0) return;
+        refresh();
+        startTimer();
+        })();
+        </script>
+
+
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center mb-12">
+                <span class="text-4xl mr-4"></span>
+                <h2 class="text-3xl font-bold text-gray-800">Os Nossos Pacotes</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6"><span class="text-4xl">🔹</span>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-4">PACOTE 1</h3>
+                        <p class="text-lg text-blue-600 font-semibold">ORIENTAÇÃO BÁSICA</p>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li>✓ Grupo responsável pelo projecto</li>
+                        <li>✓ Ebook sobre o curso de programação de Arduino</li>
+                        <li>✓ Orientador como guia técnico</li>
+                        <li>✓ Sessões de orientação e revisão final</li>
+                    </ul>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600 mb-2">20.000 Kz</div>
+                        <p class="text-gray-600">por grupo</p>
+                        <p class="text-sm text-gray-500 mt-2">Duração: até 1 mês</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-2 border-blue-500 relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-semibold">POPULAR</span>
+                    </div>
+                    <div class="text-center mb-6"><span class="text-4xl">🔹</span>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-4">PACOTE 2</h3>
+                        <p class="text-lg text-blue-600 font-semibold">ORIENTAÇÃO + SLIDE</p>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li>✓ Apoio na criação e formatação dos slides</li>
+                        <li>✓ Ebook sobre técnicas de execução de slides</li>
+                        <li>✓ Dicas para apresentação e defesa</li>
+                        <li>✓ Inclui tudo do Pacote 1</li>
+                    </ul>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600 mb-2">35.000 Kz</div>
+                        <p class="text-gray-600">por grupo</p>
+                        <p class="text-sm text-gray-500 mt-2">Duração: até 2 meses</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6"><span class="text-4xl">🔹</span>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-4">PACOTE 3</h3>
+                        <p class="text-lg text-purple-600 font-semibold">COMPLETO (FULL EXPERIENCE)</p>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li>✓ Orientação total + programação</li>
+                        <li>✓ Materiais e componentes básicos incluídos</li>
+                        <li>✓ Criação dos slides e documentação</li>
+                        <li>✓ Apoio até à demonstração</li>
+                        <li>✓ Acesso à uma conferência tecnológica</li>
+                    </ul>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600 mb-2">50.000 Kz</div>
+                        <p class="text-gray-600">por grupo</p>
+                        <p class="text-sm text-gray-500 mt-2">Duração: até 5 meses</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 p-6 max-w-2xl mx-auto rounded-r-lg">
+                    <p class="text-lg font-semibold text-yellow-800 mb-2">📅 Condições de Pagamento</p>
+                    <p class="text-yellow-700">✓Pagamentos em até 2 prestações<br>(50% no início e no final).</p><br>
+                    <p class="text-yellow-700">✓Pagamentos únicos ao longo do processo.</p>
+                    <p class="text-yellow-700 font-semibold">Escolhe quando começar!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Duração e Modalidade -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-center mb-12">
+                <span class="text-4xl mr-4"></span>
+                <h2 class="text-3xl font-bold text-gray-800">Duração e Modalidade</h2>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-4 flex items-center">
+                            <span class="mr-2">🕒</span> Tempo por Sessão
+                        </h3>
+                        <p class="text-blue-700 text-lg">1h30min à 2h</p>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-green-800 mb-4 flex items-center">
+                            <span class="mr-2">📅</span> Frequência
+                        </h3>
+                        <p class="text-green-700 text-lg">2 vezes por semana</p>
+                    </div>
+                </div>
+
+                <div class="bg-purple-50 rounded-lg p-6 mb-8">
+                    <h3 class="text-xl font-semibold text-purple-800 mb-4">Duração Total por Pacote:</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <p class="font-semibold text-purple-700">Pacote 1</p>
+                            <p class="text-purple-600">até 1 mês</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="font-semibold text-purple-700">Pacote 2</p>
+                            <p class="text-purple-600"> até 2 meses</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="font-semibold text-purple-700">Pacote 3</p>
+                            <p class="text-purple-600"> até 5 meses</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-orange-50 rounded-lg p-6 text-center">
+                    <h3 class="text-xl font-semibold text-orange-800 mb-4 flex items-center justify-center">
+                        <span class="mr-2"></span> Modalidade
+                    </h3>
+                    <p class="text-orange-700 text-lg font-semibold">Presencial ou Online</p>
+                    <p class="text-orange-600 mt-2">Tu escolhes o que funciona melhor para ti!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Descontos e Bónus -->
+<section class="py-16 bg-gradient-to-r from-yellow-100 to-orange-100 relative overflow-hidden">
+  <div class="container mx-auto px-6">
+
+    <div class="flex items-center justify-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-800 flex items-center gap-2">
+        <span class="text-4xl"></span> Descontos e Bónus
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <div class="bg-white rounded-xl shadow-lg p-6 card-hover transition-transform duration-300 hover:scale-105">
+        <div class="text-center mb-4">
+          <span class="text-4xl">💸</span>
+          <h3 class="text-xl font-bold text-red-600 mt-2">Desconto de Lançamento</h3>
+          <p class="text-3xl font-bold text-red-500">10% OFF</p>
+        </div>
+        <p class="text-gray-700 text-center">Para os 10 primeiros grupos</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-lg p-6 card-hover transition-transform duration-300 hover:scale-105">
+        <div class="text-center mb-4">
+          <span class="text-4xl">🤝</span>
+          <h3 class="text-xl font-bold text-blue-600 mt-2">Desconto por Indicação</h3>
+          <p class="text-3xl font-bold text-blue-500">15% OFF</p>
+        </div>
+        <p class="text-gray-700 text-center">Traz um grupo novo e ganha desconto</p>
+      </div>
+    </div>
+
+    <div class="mt-12 max-w-4xl mx-auto">
+      <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">Bónus Incluídos</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-lg p-6 flex items-center shadow-md transition hover:bg-yellow-50">
+          <span class="text-3xl mr-4">📘</span>
+          <div>
+            <h4 class="font-semibold text-gray-800">E-book Bónus</h4>
+            <p class="text-gray-600">"Noções Práticas de Electrónica e IoT"</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg p-6 flex items-center shadow-md transition hover:bg-yellow-50">
+          <span class="text-3xl mr-4">🎤</span>
+          <div>
+            <h4 class="font-semibold text-gray-800">Sessão Bónus</h4>
+            <p class="text-gray-600">Treino de defesa e oratória técnica</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alerta de Validade -->
+    <div class="mt-14 bg-gradient-to-r from-red-600 to-red-500 text-white text-center py-6 rounded-2xl shadow-2xl animate-pulse">
+      <h3 class="text-2xl font-bold mb-2"> Oferta por Tempo Limitado!</h3>
+      <p class="text-lg mb-4">Válido até <span class="font-bold underline">28/02/2026</span></p>
+      <a href="https://forms.gle/SLdKFmmtE2YP9jrE7"  target="_blank"
+        class="inline-block bg-white text-red-600 font-semibold px-6 py-3 rounded-full shadow-md hover:bg-yellow-50 transition duration-300">
+        Adira Já aos Serviços
+      </a>
+    </div>
+  </div>
+</section>
+
+    <!-- ===== Secção Resultados ===== -->
+    <section id="resultados"
+    class="py-20 transition-colors duration-300"
+    style="background: #ffffff; color: #000000;">
+    <div class="container mx-auto px-6 text-center p-10">
+        <h2 class="text-3xl font-bold mb-4">Resultados Garantidos</h2>
+        <p class="text-gray-700 mb-10">
+        O nosso compromisso traduz-se em resultados reais e comprovados.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <!-- Card 1 -->
+        <div class="stat-card p-6 rounded-xl bg-white opacity-0 transform translate-y-6 transition-all duration-700 ease-out hover:scale-105">
+            <i class="fas fa-project-diagram text-blue-600 text-5xl mb-3"></i>
+            <div class="text-5xl font-bold text-blue-600 mb-2 counter" data-target="15" data-prefix="+">0</div>
+            <p class="text-lg font-semibold">Projectos Defendidos com Sucesso</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="stat-card p-6 rounded-xl bg-white opacity-0 transform translate-y-6 transition-all duration-700 ease-out hover:scale-105">
+            <i class="fas fa-user-graduate text-green-600 text-5xl mb-3"></i>
+            <div class="text-5xl font-bold text-green-600 mb-2 counter" data-target="95" data-prefix="">0</div>
+            <p class="text-lg font-semibold">% dos Estudantes com Notas Superiores à 17 valores</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="stat-card p-6 rounded-xl bg-white opacity-0 transform translate-y-6 transition-all duration-700 ease-out hover:scale-105">
+            <i class="fas fa-robot text-cyan-600 text-5xl mb-3"></i>
+            <div class="text-5xl font-bold text-cyan-600 mb-2 counter" data-target="30" data-prefix="+">0</div>
+            <p class="text-lg font-semibold">Protótipos Tecnológicos Desenvolvidos</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="stat-card p-6 rounded-xl bg-white opacity-0 transform translate-y-6 transition-all duration-700 ease-out hover:scale-105">
+            <i class="fas fa-smile-beam text-yellow-500 text-5xl mb-3"></i>
+            <div class="text-5xl font-bold text-yellow-500 mb-2 counter" data-target="99" data-prefix="">0</div>
+            <p class="text-lg font-semibold">% de Satisfação dos Participantes</p>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ===== Script de Animação ===== -->
+    <script>
+    const counters = document.querySelectorAll('.counter');
+    const cards = document.querySelectorAll('.stat-card');
+    let hasAnimated = false;
+
+    function animateCounters() {
+        counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const prefix = counter.getAttribute('data-prefix') || '';
+        const speed = 50;
+        const update = () => {
+            const value = +counter.innerText.replace(/\D/g, '');
+            const increment = Math.ceil(target / speed);
+            if (value < target) {
+            counter.innerText = prefix + (value + increment);
+            setTimeout(update, 30);
+            } else {
+            counter.innerText = prefix + target;
+            }
+        };
+        update();
+        });
+    }
+
+    function handleScroll() {
+        const trigger = window.innerHeight * 0.85;
+        cards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < trigger) {
+            setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+            }, i * 150);
+            if (!hasAnimated) {
+            animateCounters();
+            hasAnimated = true;
+            }
+        }
+        });
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    </script>
+
+    <!-- CHAMADA ESTRATÉGICA DE INSCRIÇÃO -->
+    <section class="py-12 bg-gradient-to-r from-black-400 to-yellow-500 text-black text-center">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-4">Garante já a tua vaga!</h2>
+        <p class="text-lg mb-6 font-medium">Aproveita as condições especiais e começa a tua formação connosco.</p>
+
+        <a href="https://forms.gle/SLdKFmmtE2YP9jrE7" target="_blank"
+        class="inline-flex items-center justify-center bg-white text-blue-600 font-bold text-xl rounded-full px-10 py-4 shadow-2xl hover:scale-105 hover:shadow-black-700 transition transform duration-300 animate-pulse">
+        <i class="fas fa-pen-nib text-2xl mr-3"></i> Fazer a tua Inscrição Agora 
+        </a>
+    </div>
+    </section>
+
+    <!-- Secção de Depoimentos -->
+    <section id="depoimentos-section" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 text-center max-w-5xl">
+            <div class="flex items-center justify-center mb-10">
+                <span class="text-4xl mr-4 text-yellow-500"></span>
+                <h2 class="text-3xl font-bold text-gray-800">
+                    Depoimentos dos Participantes
+                </h2>
+            </div>
+
+            <button id="toggle-depoimentos-btn" onclick="toggleDepoimentos()"
+                class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 shadow-xl mb-12 transform hover:scale-105">
+                Ver Depoimentos
+            </button>
+
+            <div id="depoimentos-container" class="hidden space-y-12">
+                <p class="text-lg text-gray-600 mb-8 font-medium">
+    Acompanhe o que dizem alguns dos nossos participantes sobre a experiência no
+    Serviço de Orientação Técnica.
+    </p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Vídeo 1 -->
+        <div class="bg-white rounded-xl shadow-2xl p-4">
+            <div class="video-container rounded-lg overflow-hidden">
+                <video controls preload="metadata" poster="nil2.jpg" playsinline>
+                    <source src="nil.mp4" type="video/mp4">
+                    O teu navegador não suporta vídeos em HTML5.
+    </video>
+            </div>
+            <p class="mt-4 text-gray-700 font-semibold">Depoimento da estudante Nilsia Maria, do curso Técnico Médio de Electrónica e Telecomunicações, que realizou o projecto “Sistema de Segurança Electrónica para Ambientes Empresariais e Residenciais”, um sistema com duas formas de acesso, por chave electrónica (RFID) e teclado numérico.</p>
+            
+            <p class="mt-4 text-gray-700 font-semibold">Nilsia destacou que o Serviço de Orientação Técnica e Desenvolvimento de Projectos foi fundamental para o seu sucesso, ajudando-a a melhorar o desempenho, aprofundar os conhecimentos e alcançar a maior nota da turma na defesa final.</p>
+        </div>
+        
+        <!-- Vídeo 2 -->
+        <div class="bg-white rounded-xl shadow-2xl p-4">
+            <div class="video-container rounded-lg overflow-hidden">
+                <video controls preload="metadata" poster="nik2.jpg" playsinline>
+                    <source src="nik.mp4" type="video/mp4">
+                    O teu navegador não suporta vídeos em HTML5.
+            </video>
+            </div>
+                    <p class="mt-4 text-gray-700 font-semibold">Depoimento da estudante Nikita Serrão, do curso Técnico Médio de Electrónica e Telecomunicações, que realizou o projecto “Sistema de Controlo de Acesso e Registo de Presença”, um sistema que realiza quantificação de pessoas e controlo de horários de entrada e saída.</p>
+            
+            <p class="mt-4 text-gray-700 font-semibold">Nikita destacou que o Serviço de Orientação Técnica e Desenvolvimento de Projectos foi essencial para compreender as técnicas de execução de projectos, a prática das telecomunicações e o universo da programação.</p>
+        </div>
+        
+        <!-- Vídeo 3 -->
+        <div class="bg-white rounded-xl shadow-2xl p-4">
+            <div class="video-container rounded-lg overflow-hidden">
+                <video controls preload="metadata" poster="leo2.jpg">
+                    <source src="leo1.mp4" type="video/mp4">
+                    O teu navegador não suporta vídeos em HTML5.
+                </video>
+            </div>
+                            <p class="mt-4 text-gray-700 font-semibold">Depoimento do estudante Leonardo Nginamau, do curso Técnico Médio de Electrónica e Telecomunicações, que realizou o projecto “Sistema de Segurança Electrónica para Sites de Telecomunicações”, desenvolvido para garantir o controlo e a protecção dos espaços físicos onde são instalados equipamentos de telecomunicações.</p>
+            
+            <p class="mt-4 text-gray-700 font-semibold">Leonardo destacou que o Serviço de Orientação Técnica e Desenvolvimento de Projectos foi fundamental, pois o ajudou a criar o seu próprio projecto do zero e a adquirir habilidades sólidas em programação, permitindo-lhe desenvolver diversos projectos com autonomia.</p>
+        </div>
+        
+        </div>
+    </div>
+    <!-- fim do grid -->
+                    
+                </div>
+            </div>
+        </section>
+
+    <style>
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+    </style>
+
+    <script>
+        const container = document.getElementById("depoimentos-container");
+        const button = document.getElementById("toggle-depoimentos-btn");
+        const videos = document.querySelectorAll("#depoimentos-container video");
+
+        // Pausa todos os vídeos
+        function pausarTodosOsVideos() {
+            videos.forEach((v) => {
+                v.pause();
+                v.currentTime = 0;
+            });
+        }
+
+        // Impede reprodução simultânea
+        videos.forEach((v) => {
+            v.addEventListener("play", () => {
+                videos.forEach((vid) => {
+                    if (vid !== v) vid.pause();
+                });
+            });
+        });
+
+        // Alterna visibilidade da secção
+        function toggleDepoimentos() {
+            if (container.classList.contains("hidden")) {
+                container.classList.remove("hidden");
+                button.textContent = "Ocultar Depoimentos";
+            } else {
+                container.classList.add("hidden");
+                button.textContent = "Ver Depoimentos";
+                pausarTodosOsVideos();
+            }
+        }
+
+        // Pausa vídeos ao rolar a página
+        window.addEventListener("scroll", () => {
+            videos.forEach((video) => {
+                const rect = video.getBoundingClientRect();
+                const visivel = rect.top >= 0 && rect.bottom <= window.innerHeight;
+
+                if (!visivel && !video.paused) {
+                    video.pause();
+                }
+            });
+        });
+    </script>
+
+    <section id="fornecedores-section" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6 text-center">
+
+            <div class="flex items-center justify-center mb-8">
+                <span class="text-4xl mr-4 text-blue-500"></span>
+                <h2 class="text-3xl font-bold text-gray-800">Conheça os Orientadores e o Fornecedor</h2>
+            </div>
+
+            <button id="toggle-fornecedores-btn" onclick="toggleFornecedores()"
+                class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 shadow-xl mb-12 transform hover:scale-105 block mx-auto">
+                Mostrar Perfis
+            </button>
+
+            <div id="fornecedores-container" class="hidden grid md:grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+                <div class="bg-white rounded-xl shadow-lg p-6 profile-card border-t-4 border-blue-500 text-left">
+                    <img src="oti1.jpg" alt="Foto do Orientador Otiniel da Silva" class="w-48
+                    h-48 rounded-full mx-auto mb-4 object-cover border-4 border-gray-100 shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Otiniel da Silva</h3>
+                    <div class="card-content-area text-gray-700 text-sm space-y-3 text-justify">
+                        <p><strong>Otiniel da Silva</strong>, um jovem inovador, apaixonado por tecnologia, com sólida experiência no
+                            desenvolvimento de projectos, automação electrónica e integração web. Distingue-se pela sua
+                            capacidade de transformar ideias em projectos funcionais, tendo criado sistemas e
+                            plataformas voltadas à inovação e à aplicabilidade real.</p>
+                        <p>Para além do lado técnico, actua como formador e orientador, conduzindo formações e mentorias
+                            que capacitam estudantes a construir os seus próprios projectos tecnológicos.</p>
+                        <p>A sua missão é clara: inspirar, orientar e desenvolver competências tecnológicas nos jovens,
+                            tornando o aprendizado mais dinâmico, criativo e conectado com o futuro.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 profile-card border-t-4 border-blue-500 text-left">
+                    <img src="wol1.jpg" alt="Foto do Orientador Woluma Ribeiro"
+                        class="w-48 h-48 rounded-full mx-auto mb-4 object-cover border-4 border-gray-100 shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Woluma Ribeiro</h3>
+                    <div class="card-content-area text-gray-700 text-sm space-y-3 text-justify">
+                        <p><strong>Woluma Ribeiro</strong>, um profissional criativo e disciplinado, especializado na preparação de
+                            apresentações, posicionamento pessoal e performance em público. Com um olhar atento aos
+                            detalhes, destaca-se também na concepção de maquetes, escolha de vestimenta e orientação
+                            estética, garantindo apresentações marcantes e visualmente atractivas.</p>
+                        <p>É o responsável por transformar ideias técnicas em apresentações impactantes e bem
+                            estruturadas, ajudando os orientandos a transmitir confiança, clareza e profissionalismo.
+                        </p>
+                        <p>A sua experiência torna-o essencial na fase de defesa dos projectos, combinando organização,
+                            postura e estética para elevar o desempenho individual e colectivo de cada grupo.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 profile-card border-t-4 border-blue-500 text-left">
+                    <img src="fra1.jpg" alt="Foto do Orientador Francisco Kachiquetete"
+                        class="w-48 h-48 rounded-full mx-auto mb-4 object-cover border-4 border-gray-100 shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Francisco Kachiquetete</h3>
+                    <div class="card-content-area text-gray-700 text-sm space-y-3 text-justify">
+                        <p><strong>Francisco Kachiquetete</strong>, um profissional dinâmico e criativo, especializado no
+                            desenvolvimento de soluções tecnológicas completas e na orientação técnica de projectos. Com
+                            uma visão ampla e estratégica, acompanha todas as etapas do processo da concepção à
+                            apresentação final garantindo resultados sólidos, funcionais e bem estruturados.</p>
+                        <p>Reconhecido pela sua versatilidade e espírito inovador, alia o conhecimento técnico à
+                            capacidade de resolver problemas de forma prática e eficiente.</p>
+                        <p>Como orientador e desenvolvedor, contribui directamente para a criação de projectos modernos,
+                            educativos e integrados, sempre com foco na qualidade e no impacto final.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 profile-card border-t-4 border-blue-500 text-left">
+                    <img src="man1.jpg" alt="Foto do Orientaor Wy do Raço"
+                        class="w-48 h-48 rounded-full mx-auto mb-4 object-cover border-4 border-gray-100 shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 text-center mb-3">Manuel Luís (Wy do Raço)</h3>
+                    <div class="card-content-area text-gray-700 text-sm space-y-3 text-justify">
+                        <p><strong>Manuel Luís</strong>, um profissional dinâmico e atencioso, especializado na compra e venda de
+                            materiais electrónicos para soluções tecnológicas completas e na utilização dos mesmos. Com
+                            uma visão ampla e estratégica no mercado, toma as melhores decisões com base a necessidade e
+                            a análise, fornecendo assim mais confiança.</p>
+                        <p>Reconhecido pela sua versatilidade e espírito inovador, alia o conhecimento técnico à
+                            capacidade de garantir que esteja tudo bem com aquilo que foi solicitado.</p>
+                        <p>Como fornecedor, contribui directamente para a entrega dos materiais solicitados a realização
+                            a tempo e hora dos projecto .</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+        <!-- Seção de Perguntas Frequentes -->
+    <section id="faq-section" class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Perguntas Frequentes</h2>
+        <p class="text-gray-600">Encontra aqui respostas rápidas às dúvidas mais comuns.</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-4">
+        <!-- FAQ Item 1 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(1)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>Como posso participar dos projectos orientados?</span>
+            <span id="icon-1" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-1" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            Basta entrar em contacto com um dos orientadores ou preencher o formulário de inscrição disponível na plataforma. Depois disso, receberás todas as instruções para iniciares o teu projecto.
+            </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(2)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>Os projectos são apenas para estudantes do IMPTEL?</span>
+            <span id="icon-2" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-2" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            Não. Embora muitos participantes sejam do IMPTEL, o programa está aberto a todos que tenham interesse em desenvolver competências práticas e aprender com orientadores experientes.
+            </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(3)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>Posso apresentar um projecto próprio para ser orientado?</span>
+            <span id="icon-3" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-3" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            Claro! Se tiveres uma ideia própria, podes apresentá-la aos orientadores. Eles vão analisar, ajustar e ajudar-te a transformá-la num projecto funcional e bem estruturado.
+            </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(4)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>Os projectos incluem integração com o ESP32?</span>
+            <span id="icon-4" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-4" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            Sim, muitos dos projectos utilizam o ESP32 como base principal. Ele é o microcontrolador preferido por permitir automação, conexão Wi-Fi e integração com plataformas web.
+            Além disso, os orientadores têm a versatilidade de trabalhar com o microcontrolador que melhor se adapte as suas necessidades.
+            </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(5)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>As orientações são apenas para os estudantes de Electrónica e Telecomunicações?</span>
+            <span id="icon-5" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-5" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            Não. Embora maior parte das solicitações sejam de estudantes de Electrónica e Telecomunicações, os nossos serviços também podem beneficiar os estudantes de Informática. A nossa equipa é treinada e capacitada para atender as suas necessidades.
+            </div>
+        </div>
+
+        <!-- FAQ Item 6 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(6)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>Como funciona o processo de orientação?</span>
+            <span id="icon-6" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-6" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            O processo de orientação é simples e objectivo, terás sessões presencias e onlines com os orientadores para conhecerem-se, trocarem ideias e colocarem a mão na massa. A ideia é tornar o processo flexível e ideal para si.
+            </div>
+        </div>
+
+                <!-- FAQ Item 7 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(7)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>As orientações são apenas dadas por grupo?</span>
+            <span id="icon-7" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-7" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            Não. Embora seja a ideia principal, se não tiveres um grupo e desejas ser orientado de forma individual, contacte um dos orientadores para dar seguimento a sua questão.
+            </div>
+        </div>
+
+                <!-- FAQ Item 8 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(8)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>Quantos elementos deve ter um grupo no máximo?</span>
+            <span id="icon-8" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-8" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            Geralmente, os orientadores têm trabalhado com grupos formados por até 6 elementos. Porém admitem que sejam formados por até 10 elementos no máximo. 
+            </div>
+        </div>
+
+                <!-- FAQ Item 9 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(9)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>Qual é o tratamento que dão nas questões dos pagamentos?</span>
+            <span id="icon-9" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-9" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            Após submeter sua inscrição, será dirigido por um dos orientadores e assim poderá tratar da questão em causa.
+            </div>
+        </div>
+
+                <!-- FAQ Item 10 -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleFAQ(10)" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100 transition-all">
+            <span>Quem pode se inscrever e como posso tornar-me um orientador ou fornecedor?</span>
+            <span id="icon-10" class="text-xl text-purple-600 transition-transform">+</span>
+            </button>
+            <div id="answer-10" class="hidden px-6 pb-4 text-gray-600 text-sm leading-relaxed">
+            <p>A inscrição deverá ser feita apenas por um dos membros do grupo, aconselhamos que seja o líder.</p><br>
+            Para te tornares orientador ou fornecedor, basta entrar em contacto com a equipa de coordenação e apresentar o teu perfil profissional. Se fores aprovado, passarás a integrar a rede oficial de colaboradores.
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Script de funcionamento do FAQ -->
+    <script>
+    function toggleFAQ(id) {
+        const answer = document.getElementById(`answer-${id}`);
+        const icon = document.getElementById(`icon-${id}`);
+        const isOpen = !answer.classList.contains('hidden');
+
+        // Fecha todos os outros FAQs
+        document.querySelectorAll('[id^="answer-"]').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('[id^="icon-"]').forEach(ic => ic.textContent = '+');
+
+        // Abre o selecionado, se estava fechado
+        if (!isOpen) {
+        answer.classList.remove('hidden');
+        icon.textContent = '−';
+        }
+    }
+    </script>
+
+    </div>
+    </div>
+
+    </section>
+
+    <section class="py-16 gradient-bg text-white">
+    <div class="container mx-auto px-6 text-center">
+        <div class="flex items-center justify-center mb-8">
+        <span class="text-4xl mr-4"></span>
+        <h2 class="text-3xl font-bold tracking-wide">Contactos e Inscrições</h2>
+        </div>
+
+        <div class="max-w-2xl mx-auto bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 shadow-2xl">
+        <h3 class="text-2xl font-semibold mb-6">Conecta-te connosco e garante o teu lugar!</h3>
+
+        <style>
+            /* Pulso no ícone do telefone */
+            @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.85; }
+            }
+            .phone-icon { animation: pulse 2.2s infinite ease-in-out; }
+
+            /* Brilho lateral suave */
+            @keyframes shineEffect {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+            }
+            .shine:hover {
+            background-image: linear-gradient(120deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shineEffect 1.2s forwards;
+            }
+
+            /* ===== Widget Flutuante ===== */
+            .floating-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            }
+
+            .widget-button {
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .widget-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+            }
+
+            .widget-menu {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.3s ease forwards;
+            }
+
+            @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+            }
+
+            /* Estilo dos botões do menu */
+            .widget-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            border-radius: 15px;
+            padding: 12px;
+            width: 150px;
+            height: 100px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .widget-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            }
+
+            .widget-option i {
+            font-size: 26px;
+            margin-bottom: 8px;
+            }
+
+            /* Cores personalizadas */
+            .phone1 { background: #4f46e5; }   /* Azul */
+            .phone2 { background: #6366f1; }   /* Azul mais claro */
+            .whatsapp { background: #22c55e; } /* Verde */
+            .inscricao { background: #eab308; }/* Amarelo */
+
+            .show-menu {
+            display: flex !important;
+            flex-wrap: wrap;
+            justify-content: center;
+            }
+        </style>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-6 mt-8">
+            <!-- Telefone Principal -->
+            <a href="tel:+244933898241"
+            class="shine flex flex-col items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl p-6 w-full sm:w-1/3 transition transform hover:-translate-y-1 hover:shadow-lg">
+            <i class="fas fa-phone text-3xl mb-2 phone-icon"></i>
+            <span class="text-lg font-semibold">Ligar agora</span>
+            <p class="text-sm opacity-80">+244 933 898 241</p>
+            </a>
+
+            <!-- Telefone Alternativo -->
+            <a href="tel:+244951265423"
+            class="shine flex flex-col items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl p-6 w-full sm:w-1/3 transition transform hover:-translate-y-1 hover:shadow-lg">
+            <i class="fas fa-phone text-3xl mb-2 phone-icon"></i>
+            <span class="text-lg font-semibold">Ligar agora</span>
+            <p class="text-sm opacity-80">+244 951 265 423</p>
+            </a>
+
+            <!-- Ícone de WhatsApp -->
+            <a href="https://wa.me/244940614212" target="_blank"
+            class="whatsapp-card flex flex-col items-center justify-center bg-green-500 hover:bg-green-600 text-white rounded-xl p-6 w-full sm:w-1/3 transition transform hover:-translate-y-2 hover:shadow-2xl animate-whatsapp">
+            <i class="fab fa-whatsapp text-3xl mb-2 animate-icon"></i>
+            <span class="text-lg font-semibold">Suporte WhatsApp</span>
+            <p class="text-sm opacity-80">Fala connosco em tempo real</p>
+            </a>
+
+            <!-- Ícone de inscrição -->
+            <a href="https://forms.gle/SLdKFmmtE2YP9jrE7" target="_blank"
+            class="inscricao-card flex flex-col items-center justify-center bg-yellow-500 hover:bg-yellow-600 text-white rounded-xl p-6 w-full sm:w-1/3 transition transform hover:-translate-y-2 hover:shadow-2xl animate-inscricao">
+            <i class="fas fa-pen-nib text-3xl mb-2 animate-icon"></i>
+            <span class="text-lg font-semibold">Fazer Inscrição</span>
+            <p class="text-sm opacity-80">Preenche o formulário online</p>
+            </a>
+        </div>
+
+        <div class="text-xl leading-relaxed mt-10">
+            <p class="mb-2 font-medium">🗓️ <strong>Planeia hoje, começa quando quiseres</strong></p>
+            <p class="text-2xl font-bold">Constrói o teu futuro tecnológico! 💡</p>
+        </div>
+        </div>
+    </div>
+    </section>
+
+        <!-- ===== Widget Flutuante Compacto ===== -->
+        <div class="floating-widget">
+        <div class="widget-button" id="widgetBtn">
+            <i class="fas fa-comments"></i>
+        </div>
+
+        <div class="widget-menu" id="widgetMenu">
+            <a href="tel:+244933898241" class="widget-icon" title="Telefone 1">
+            <i class="fas fa-phone"></i>
+            </a>
+            <a href="tel:+244951265423" class="widget-icon" title="Telefone 2">
+            <i class="fas fa-phone-alt"></i>
+            </a>
+            <a href="https://wa.me/244940614212" target="_blank" class="widget-icon" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://forms.gle/SLdKFmmtE2YP9jrE7" target="_blank" class="widget-icon" title="Inscrição">
+            <i class="fas fa-pen-nib"></i>
+            </a>
+        </div>
+        </div>
+
+        <style>
+        /* ===== Widget Base ===== */
+        .floating-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .widget-button {
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .widget-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ===== Menu minimalista ===== */
+        .widget-menu {
+            position: absolute;
+            bottom: 60px;
+            right: 0;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 6px;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Ícones ===== */
+        .widget-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .widget-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Cores personalizadas */
+        .widget-icon:nth-child(1) { background: #6366f1; } /* Telefone 1 */
+        .widget-icon:nth-child(2) { background: #4f46e5; } /* Telefone 2 */
+        .widget-icon:nth-child(3) { background: #25d366; } /* WhatsApp */
+        .widget-icon:nth-child(4) { background: #fbbf24; } /* Inscrição */
+
+        .show-menu {
+            display: flex !important;
+        }
+        </style>
+
+        <script>
+        const widgetBtn = document.getElementById('widgetBtn');
+        const widgetMenu = document.getElementById('widgetMenu');
+
+        widgetBtn.addEventListener('click', () => {
+            widgetMenu.classList.toggle('show-menu');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!widgetBtn.contains(e.target) && !widgetMenu.contains(e.target)) {
+            widgetMenu.classList.remove('show-menu');
+            }
+        });
+        </script>
+
+            <script>
+
+                function toggleFornecedores() {
+                    const container = document.getElementById('fornecedores-container');
+                    const button = document.getElementById('toggle-fornecedores-btn');
+                    if (container.classList.contains('hidden')) {
+                        container.classList.remove('hidden');
+                        container.classList.add('grid');
+                        button.textContent = 'Ocultar Perfis';
+                    } else {
+                        container.classList.add('hidden');
+                        container.classList.remove('grid');
+                        button.textContent = 'Mostrar Perfis';
+                    }
+                }
+
+                // Pausa o vídeo explicativo quando sai da área visível
+                const video = document.getElementById("videoExplicativo");
+                window.addEventListener("scroll", () => {
+                    if (!video) return;
+                    const rect = video.getBoundingClientRect();
+                    const inView = rect.top >= 0 && rect.bottom <= window.innerHeight;
+                    if (!inView && !video.paused) video.pause();
+                });
+            </script>
+
+        </body>
+        <!-- Coloca este script ANTES de fechar o body -->
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll("[data-target]");
+            const cards = document.querySelectorAll(".card");
+
+            // Animação de contagem
+            counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute("data-target");
+                const count = +counter.innerText;
+                const increment = target / 200;
+
+                if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(updateCount, 10);
+                } else {
+                counter.innerText = target;
+                }
+            };
+            updateCount();
+            });
+
+            // Animação de aparecimento instantâneo
+            cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add("opacity-100", "translate-y-0");
+            }, index * 100);
+            });
+        });
+        </script>
+
+    </html>             
